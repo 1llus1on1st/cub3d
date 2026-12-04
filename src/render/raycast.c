@@ -46,10 +46,24 @@ static void	set_draw_range(t_ray *ray)
 		ray->draw_end = WIN_H - 1;
 }
 
+static int	pick_texture(t_ray *ray)
+{
+	if (ray->side == 0)
+	{
+		if (ray->dir_x > 0)
+			return (TEX_WE);
+		return (TEX_EA);
+	}
+	if (ray->dir_y > 0)
+		return (TEX_NO);
+	return (TEX_SO);
+}
+
 void	cast_ray(t_game *game, int x, t_ray *ray)
 {
 	init_ray(game, x, ray);
 	run_dda(&game->scene, ray);
+	ray->tex = pick_texture(ray);
 	if (ray->side == 0)
 		ray->dist = ray->side_x - ray->delta_x;
 	else

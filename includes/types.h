@@ -69,7 +69,28 @@ typedef struct s_ray
 	int		line_height;
 	int		draw_start;
 	int		draw_end;
+	int		tex;
 }	t_ray;
+
+enum e_tex
+{
+	TEX_NO,
+	TEX_SO,
+	TEX_WE,
+	TEX_EA,
+	TEX_COUNT
+};
+
+typedef struct s_texture
+{
+	void	*img;
+	char	*addr;
+	int		bpp;
+	int		line_len;
+	int		endian;
+	int		width;
+	int		height;
+}	t_texture;
 
 typedef struct s_game
 {
@@ -82,6 +103,7 @@ typedef struct s_game
 	int			endian;
 	t_scene		scene;
 	t_player	player;
+	t_texture	tex[TEX_COUNT];
 }	t_game;
 
 #endif

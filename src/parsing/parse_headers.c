@@ -14,14 +14,41 @@ static char	*match_header(char *line, char *id)
 	return (&line[len]);
 }
 
+static char	*trim_path(char *content)
+{
+	int	len;
+
+	len = ft_strlen(content);
+	while (len > 0 && (content[len - 1] == ' ' || content[len - 1] == '\t'
+			|| content[len - 1] == '\r'))
+		len--;
+	return (ft_substr(content, 0, len));
+}
+
+static int	is_readable_file(char *path)
+{
+	int		fd;
+	char	c;
+	int		ret;
+
+	fd = open(path, O_RDONLY);
+	if (fd < 0)
+		return (0);
+	ret = read(fd, &c, 1);
+	close(fd);
+	return (ret >= 0);
+}
+
 static int	store_path(char **field, int *seen, char *content, t_scene *scene)
 {
 	if (*seen)
 		error_exit("duplicate texture identifier", scene);
-	*field = ft_strdup(content);
+	*field = trim_path(content);
 	if (!*field)
 		error_exit("allocation failed", scene);
 	*seen = 1;
+	if (!is_readable_file(*field))
+		error_exit("texture file missing or unreadable", scene);
 	return (1);
 }
 
@@ -74,3 +101,5 @@ int	parse_headers(char **lines, t_scene *scene)
 		error_exit("missing scene element(s)", scene);
 	return (i);
 }
+
+

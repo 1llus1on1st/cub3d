@@ -8,8 +8,6 @@
 # define KEY_ESC 53
 # define FOV_PLANE 0.66
 # define MIN_DIST 0.001
-# define WALL_COLOR_X 0xB0B0B0
-# define WALL_COLOR_Y 0x808080
 
 void	init_game(t_game *game);
 void	put_pixel(t_game *game, int x, int y, int color);

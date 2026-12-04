@@ -23,6 +23,7 @@ SRC				=	\
 					render/ray_init.c \
 					render/raycast.c \
 					render/draw.c \
+					render/textures.c \
 					validation/validate_closed.c \
 					validation/validate_map.c \
 					validation/validate.c

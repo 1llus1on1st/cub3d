@@ -2,6 +2,7 @@
 
 int	close_game(t_game *game)
 {
+	free_textures(game);
 	if (game->img)
 		mlx_destroy_image(game->mlx, game->img);
 	if (game->win)

@@ -2,6 +2,7 @@
 
 static void	init_fail(t_game *game, char *msg)
 {
+	free_textures(game);
 	if (game->img)
 		mlx_destroy_image(game->mlx, game->img);
 	if (game->win)
@@ -24,4 +25,6 @@ void	init_game(t_game *game)
 			&game->line_len, &game->endian);
 	if (!game->addr)
 		init_fail(game, "mlx_get_data_addr failed");
+	if (!load_textures(game))
+		init_fail(game, "could not load texture");
 }
