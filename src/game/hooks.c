@@ -22,4 +22,5 @@ void	setup_hooks(t_game *game)
 {
 	mlx_hook(game->win, 2, 0, key_press, game);
 	mlx_hook(game->win, 17, 0, close_game, game);
+	mlx_loop_hook(game->mlx, render_frame, game);
 }

@@ -19,8 +19,10 @@ SRC				=	\
 					parsing/parse_headers.c \
 					parsing/reader.c \
 					parsing/split_lines.c \
+					render/render.c \
 					render/ray_init.c \
 					render/raycast.c \
+					render/draw.c \
 					validation/validate_closed.c \
 					validation/validate_map.c \
 					validation/validate.c
