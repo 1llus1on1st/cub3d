@@ -1,0 +1,61 @@
+cub3d raycasting tests  Fri Dec  4 14:47:47 CET 2026
+================================================
+--- argument errors (exit 1, no window) ---
+PASS   no argument
+PASS   two arguments
+PASS   wrong extension
+PASS   missing file
+
+--- invalid maps (exit 1, 'Error', no window) ---
+PASS   maps_raycasting/invalid_bad_char.cub
+PASS   maps_raycasting/invalid_blank_line_in_map.cub
+PASS   maps_raycasting/invalid_color_over_255.cub
+PASS   maps_raycasting/invalid_empty_file.cub
+PASS   maps_raycasting/invalid_missing_ceiling.cub
+PASS   maps_raycasting/invalid_no_player.cub
+PASS   maps_raycasting/invalid_open_bottom.cub
+PASS   maps_raycasting/invalid_open_left.cub
+PASS   maps_raycasting/invalid_open_right.cub
+PASS   maps_raycasting/invalid_open_top.cub
+PASS   maps_raycasting/invalid_player_on_edge.cub
+PASS   maps_raycasting/invalid_space_inside.cub
+KNOWN  maps_raycasting/invalid_texture_missing_file.cub  (exit 143, stderr: )
+PASS   maps_raycasting/invalid_two_players_corridor.cub
+
+--- valid maps (window opens, renders 3s without crash, stderr empty) ---
+PASS   maps_raycasting/valid_checker.cub
+PASS   maps_raycasting/valid_corner_NW.cub
+PASS   maps_raycasting/valid_corner_SE.cub
+PASS   maps_raycasting/valid_corridor_h.cub
+PASS   maps_raycasting/valid_corridor_turns.cub
+PASS   maps_raycasting/valid_corridor_v.cub
+PASS   maps_raycasting/valid_dir_E.cub
+PASS   maps_raycasting/valid_dir_N.cub
+PASS   maps_raycasting/valid_dir_S.cub
+PASS   maps_raycasting/valid_dir_W.cub
+PASS   maps_raycasting/valid_gaps_in_wall.cub
+PASS   maps_raycasting/valid_irregular_L.cub
+PASS   maps_raycasting/valid_large_open_60x40.cub
+PASS   maps_raycasting/valid_no_trailing_newline.cub
+PASS   maps_raycasting/valid_pillars_grid.cub
+PASS   maps_raycasting/valid_spaces_outside.cub
+PASS   maps_raycasting/valid_spiral.cub
+PASS   maps_raycasting/valid_start_facing_wall_E.cub
+PASS   maps_raycasting/valid_start_facing_wall_N.cub
+PASS   maps_raycasting/valid_tall_3x60.cub
+PASS   maps_raycasting/valid_tiny_3x3.cub
+PASS   maps_raycasting/valid_wide_120x3.cub
+
+================================================
+passed: 39   failed: 0   known-failing: 1
+
+MANUAL CHECKS (need eyes and keyboard):
+  valid_dir_N/E/S/W        view faces N/E/S/W; walls get the right side shading
+  valid_start_facing_wall_* wall fills the screen, no division by zero / flicker
+  valid_corner_NW/SE       no out-of-bounds when rays leave the map near the corner
+  valid_corridor_h/v       fisheye-free, wall height shrinks smoothly with distance
+  valid_pillars_grid       pillars show different faces; no gaps between columns
+  valid_gaps_in_wall       no light leaking through wall seams
+  valid_large_open_60x40   frame rate stays smooth (rays are long)
+  valid_tall_3x60 / wide_120x3  no overflow on non-square maps
+  ESC and red close button exit with status 0 on every valid map
