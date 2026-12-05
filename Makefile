@@ -9,10 +9,12 @@ SRC_DIR			=	src
 SRC				=	\
 					main.c \
 					error_exit/exit.c \
+					game/collision.c \
 					game/hooks.c \
 					game/init.c \
 					game/pixel.c \
 					game/player.c \
+					game/move.c \
 					parsing/blank_lines.c \
 					parsing/build_map.c \
 					parsing/parse_color.c \

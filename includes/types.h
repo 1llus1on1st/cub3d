@@ -92,6 +92,16 @@ typedef struct s_texture
 	int		height;
 }	t_texture;
 
+typedef struct s_keys
+{
+	int	w;
+	int	a;
+	int	s;
+	int	d;
+	int	left;
+	int	right;
+}	t_keys;
+
 typedef struct s_game
 {
 	void		*mlx;
@@ -103,6 +113,7 @@ typedef struct s_game
 	int			endian;
 	t_scene		scene;
 	t_player	player;
+	t_keys		keys;
 	t_texture	tex[TEX_COUNT];
 }	t_game;
 

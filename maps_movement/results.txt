@@ -1,0 +1,55 @@
+cub3d movement tests  Sat Dec  5 14:48:00 CET 2026
+================================================
+--- argument errors (exit 1, no window) ---
+PASS   no argument
+PASS   wrong extension
+PASS   missing file
+
+--- invalid maps (exit 1, 'Error', no window): collision relies on closed maps ---
+PASS   maps_movement/invalid_open_bottom.cub
+PASS   maps_movement/invalid_open_right.cub
+PASS   maps_movement/invalid_player_on_edge.cub
+PASS   maps_movement/invalid_space_inside.cub
+PASS   maps_movement/invalid_two_players.cub
+
+--- valid maps (window opens, renders 1s without crash, stderr empty) ---
+PASS   maps_movement/valid_corners_L.cub
+PASS   maps_movement/valid_corridor_h.cub
+PASS   maps_movement/valid_corridor_turns.cub
+PASS   maps_movement/valid_corridor_v.cub
+PASS   maps_movement/valid_diagonal_gap.cub
+PASS   maps_movement/valid_doorway.cub
+PASS   maps_movement/valid_irregular_outside.cub
+PASS   maps_movement/valid_open_arena.cub
+PASS   maps_movement/valid_pillars_grid.cub
+PASS   maps_movement/valid_slide_wall_E.cub
+PASS   maps_movement/valid_slide_wall_W.cub
+PASS   maps_movement/valid_spaces_outside.cub
+PASS   maps_movement/valid_spawn_cell_1x1.cub
+PASS   maps_movement/valid_spawn_wall_E.cub
+PASS   maps_movement/valid_spawn_wall_N.cub
+PASS   maps_movement/valid_spawn_wall_S.cub
+PASS   maps_movement/valid_spawn_wall_W.cub
+
+================================================
+passed: 25   failed: 0
+
+MANUAL CHECKS still to do (or rerun with INTERACTIVE=1):
+  valid_open_arena: #1-9: W/S, A/D strafe, W+D same speed, W+S cancel, arrows turn (no skew), both arrows = none, 360 turn returns, curved path while turning
+  valid_slide_wall_E: #10-11: face E; hold W into wall (stops, no clip), then W+A / W+D slides along it
+  valid_slide_wall_W: #10-11: same facing W
+  valid_corners_L: #12: walk the inner ring: no snag on inside/outside corners, no peeking through
+  valid_pillars_grid: #12: walk between pillars and around them: no snag, no peeking
+  valid_irregular_outside: #13: cannot walk into the space area or off the border
+  valid_spaces_outside: #13: same, small room with spaces all round
+  valid_spawn_wall_N: #14: spawn at NW corner facing N: can turn and move away from walls
+  valid_spawn_wall_E: #14: spawn at SE corner facing E: can move away
+  valid_spawn_wall_S: #14: spawn at S wall facing S: can move away
+  valid_spawn_wall_W: #14: spawn at W wall facing W: can move away
+  valid_spawn_cell_1x1: #14: 1x1 cell: turn freely, walls never fill whole screen, no crash
+  valid_corridor_h: #15: 1-cell corridor end to end, no sticking
+  valid_corridor_v: #15: same, vertical
+  valid_corridor_turns: #15: corridor with 90-degree turns, no sticking at bends
+  valid_doorway: #15: pass the 1-wide door in both directions
+  valid_diagonal_gap: #12: the diagonal line of corner-touching walls: cannot slip through
+  also: hold a key and release it quickly many times (never stuck); ESC and the red close button both exit cleanly

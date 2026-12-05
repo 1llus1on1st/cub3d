@@ -1,6 +1,6 @@
 #include "cub3d.h"
 
-static int	is_wall(t_scene *scene, int x, int y)
+int	is_wall(t_scene *scene, int x, int y)
 {
 	if (y < 0 || y >= scene->map.height)
 		return (1);
