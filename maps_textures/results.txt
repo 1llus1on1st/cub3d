@@ -1,0 +1,55 @@
+cub3D texture tests - Fri Dec  4 16:14:05 CET 2026
+commit: d3c95ef
+======================================================
+
+## 2. Texture errors (expect 'Error', message, exit 1)
+[PASS] invalid_orig_missing_file - exit=1, 'texture file missing or unreadable'
+[PASS] invalid_orig_duplicate - exit=1, 'duplicate texture identifier'
+[PASS] invalid_no_dir - exit=1, 'texture file missing or unreadable'
+[PASS] invalid_so_dir - exit=1, 'texture file missing or unreadable'
+[PASS] invalid_we_dir - exit=1, 'texture file missing or unreadable'
+[PASS] invalid_ea_dir - exit=1, 'texture file missing or unreadable'
+[PASS] invalid_no_empty_path - exit=1, 'texture file missing or unreadable'
+[PASS] invalid_so_empty_path - exit=1, 'texture file missing or unreadable'
+[PASS] invalid_we_empty_path - exit=1, 'texture file missing or unreadable'
+[PASS] invalid_ea_empty_path - exit=1, 'texture file missing or unreadable'
+[PASS] invalid_no_spaces_in_path - exit=1, 'texture file missing or unreadable'
+[PASS] invalid_no_missing - exit=1, 'texture file missing or unreadable'
+[PASS] invalid_so_missing - exit=1, 'texture file missing or unreadable'
+[PASS] invalid_we_missing - exit=1, 'texture file missing or unreadable'
+[PASS] invalid_ea_missing - exit=1, 'texture file missing or unreadable'
+[PASS] invalid_no_not_xpm - exit=1, 'could not load texture'
+[PASS] invalid_so_not_xpm - exit=1, 'could not load texture'
+[PASS] invalid_we_not_xpm - exit=1, 'could not load texture'
+[PASS] invalid_ea_not_xpm - exit=1, 'could not load texture'
+[PASS] invalid_not_xpm_jpg - exit=1, 'could not load texture'
+
+## 3. Leaks on error paths
+(skipped: no 'leaks' tool or SKIP_LEAKS set)
+
+## 4. Valid maps (window must stay open 1s; closed automatically)
+[PASS] valid_trailing_spaces - window opened
+[PASS] valid_trailing_tab - window opened
+[PASS] valid_trailing_cr - window opened
+[PASS] valid_path_no_dot_slash - window opened
+[PASS] valid_same_texture_all - window opened
+[PASS] valid_swapped_textures - window opened
+[PASS] face_player_N - window opened
+[PASS] face_player_S - window opened
+[PASS] face_player_W - window opened
+[PASS] face_player_E - window opened
+[PASS] face_close_wall - window opened
+[PASS] face_large - window opened
+[PASS] face_pillars - window opened
+
+## 5. Headless test (tex_check, ASan+UBSan)
+[PASS] face_player_N - face=1, 0 errors
+[PASS] face_player_S - face=0, 0 errors
+[PASS] face_player_W - face=3, 0 errors
+[PASS] face_player_E - face=2, 0 errors
+[PASS] face_close_wall - face=1, 0 errors
+[PASS] face_large - face=1, 0 errors
+
+======================================================
+TOTAL: 39 passed, 0 failed
+Manual checks still needed: visual look (TEXTURES.md 2.5), ESC/red button exit, norminette.

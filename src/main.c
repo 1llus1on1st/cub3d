@@ -46,8 +46,6 @@ int	main(int argc, char **argv)
 	load_scene(&game, argv[1]);
 	init_game(&game);
 	init_player(&game);
-	// printf("player: x=%d y=%d dir=%c\n",
-	// 	game.scene.player_x, game.scene.player_y, game.scene.player_dir);
 	setup_hooks(&game);
 	mlx_loop(game.mlx);
 	return (0);

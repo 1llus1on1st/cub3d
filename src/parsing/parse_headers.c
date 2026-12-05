@@ -101,5 +101,3 @@ int	parse_headers(char **lines, t_scene *scene)
 		error_exit("missing scene element(s)", scene);
 	return (i);
 }
-
-
