@@ -1,5 +1,11 @@
 #include "cub3d.h"
 
+/*
+Parses one color number from a string.
+1.	Reads consecutive digits and builds the value
+2.	Returns NULL when the value exceeds 255 or there are no digits
+3.	Stores the value and returns the pointer after the digits
+*/
 static char	*parse_component(char *s, int *out)
 {
 	int	value;
@@ -21,6 +27,9 @@ static char	*parse_component(char *s, int *out)
 	return (s);
 }
 
+/*
+Skips spaces and tabs and returns the next character pointer.
+*/
 static char	*skip_spaces(char *s)
 {
 	while (*s == ' ' || *s == '\t')
@@ -28,6 +37,12 @@ static char	*skip_spaces(char *s)
 	return (s);
 }
 
+/*
+Parses one color number surrounded by optional whitespace.
+1.	Skips leading spaces
+2.	Parses the number
+3.	Skips trailing spaces and returns the new position, or NULL on failure
+*/
 static char	*next_component(char *s, int *out)
 {
 	s = skip_spaces(s);
@@ -37,6 +52,12 @@ static char	*next_component(char *s, int *out)
 	return (skip_spaces(s));
 }
 
+/*
+Parses an "R,G,B" color line into a t_color.
+1.	Reads three numbers separated by commas
+2.	Requires nothing after the last number
+3.	Returns 1 when valid and 0 otherwise
+*/
 int	parse_color(char *content, t_color *color)
 {
 	content = next_component(content, &color->r);

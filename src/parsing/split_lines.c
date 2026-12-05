@@ -1,5 +1,10 @@
 #include "cub3d.h"
 
+/*
+Counts the lines in a string.
+1.	Counts each newline
+2.	Counts a last line that has no trailing newline
+*/
 static int	count_lines(char *raw)
 {
 	int	i;
@@ -18,6 +23,9 @@ static int	count_lines(char *raw)
 	return (count);
 }
 
+/*
+Frees the first count lines and the array holding them.
+*/
 static void	free_lines(char **lines, int count)
 {
 	int	i;
@@ -31,6 +39,13 @@ static void	free_lines(char **lines, int count)
 	free(lines);
 }
 
+/*
+Fills the lines array with substrings split on newlines.
+1.	Copies each line without its newline
+2.	Ends the array with NULL
+3.	Frees everything and returns -1 on allocation failure
+4.	Returns the number of lines
+*/
 static int	fill_lines(char **lines, char *raw)
 {
 	int	i;
@@ -57,6 +72,12 @@ static int	fill_lines(char **lines, char *raw)
 	return (n);
 }
 
+/*
+Splits a raw file string into an array of lines.
+1.	Allocates the array for the counted lines plus a NULL terminator
+2.	Fills it with one string per line
+3.	Returns NULL on failure
+*/
 char	**split_lines(char *raw)
 {
 	char	**lines;

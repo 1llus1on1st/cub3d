@@ -1,10 +1,19 @@
 #include "cub3d.h"
 
+/*
+Packs a t_color into a single 0xRRGGBB integer.
+*/
 int	pack_color(t_color color)
 {
 	return ((color.r << 16) | (color.g << 8) | color.b);
 }
 
+/*
+Computes the texture column hit by a ray.
+1.	Finds the exact point where the ray hit the wall
+2.	Keeps only its fractional part and scales it to the texture width
+3.	Mirrors the column on the sides where the texture would be flipped
+*/
 static int	get_tex_x(t_game *game, t_ray *ray, t_texture *tex)
 {
 	double	wall_x;
@@ -24,6 +33,9 @@ static int	get_tex_x(t_game *game, t_ray *ray, t_texture *tex)
 	return (tex_x);
 }
 
+/*
+Reads the color of one texture pixel at (x, y).
+*/
 static int	tex_pixel(t_texture *tex, int x, int y)
 {
 	char	*src;
@@ -32,6 +44,12 @@ static int	tex_pixel(t_texture *tex, int x, int y)
 	return (*(unsigned int *)src & 0xFFFFFF);
 }
 
+/*
+Draws the textured wall slice of one screen column.
+1.	Picks the texture column for the ray
+2.	Steps through the texture rows as the screen rows advance
+3.	Returns the screen row where the wall ends
+*/
 static int	draw_wall(t_game *game, int x, t_ray *ray, int y)
 {
 	t_texture	*tex;
@@ -56,6 +74,12 @@ static int	draw_wall(t_game *game, int x, t_ray *ray, int y)
 	return (y);
 }
 
+/*
+Draws one full screen column.
+1.	Fills the area above the wall with the ceiling color
+2.	Draws the textured wall
+3.	Fills the area below the wall with the floor color
+*/
 void	draw_column(t_game *game, int x, t_ray *ray)
 {
 	int	y;

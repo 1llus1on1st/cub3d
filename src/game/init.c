@@ -1,5 +1,10 @@
 #include "cub3d.h"
 
+/*
+Aborts the game when mlx initialization fails.
+1.	Releases textures, the image and the window created so far
+2.	Prints the error and frees the scene through error_exit
+*/
 static void	init_fail(t_game *game, char *msg)
 {
 	free_textures(game);
@@ -10,6 +15,14 @@ static void	init_fail(t_game *game, char *msg)
 	error_exit(msg, &game->scene);
 }
 
+/*
+Initializes the mlx connection and rendering resources.
+1.	Opens the mlx connection and the window
+2.	Creates the image buffer used to draw each frame
+3.	Fetches the image data address and pixel format
+4.	Loads the wall textures
+5.	Calls init_fail on any failure
+*/
 void	init_game(t_game *game)
 {
 	game->mlx = mlx_init();

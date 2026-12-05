@@ -18,7 +18,6 @@
 # define KEY_RIGHT 124
 # define ROT_SPEED 0.04
 
-
 void	init_game(t_game *game);
 void	put_pixel(t_game *game, int x, int y, int color);
 int		close_game(t_game *game);

@@ -1,5 +1,10 @@
 #include "cub3d.h"
 
+/*
+Checks that a path ends with the .cub extension.
+1.	Rejects paths too short to hold a name plus extension
+2.	Compares the last four characters with ".cub"
+*/
 static int	has_cub_extension(char *path)
 {
 	int	len;
@@ -10,6 +15,14 @@ static int	has_cub_extension(char *path)
 	return (ft_strncmp(&path[len - 4], ".cub", 4) == 0);
 }
 
+/*
+Reads, parses and validates the map file.
+1.	Reads the whole file and splits it into lines
+2.	Parses the texture and color headers
+3.	Builds the map grid from the remaining lines
+4.	Validates the map
+5.	Frees the header lines, which are no longer needed
+*/
 static void	load_scene(t_game *game, char *path)
 {
 	char	*raw;
@@ -34,6 +47,13 @@ static void	load_scene(t_game *game, char *path)
 	game->scene.raw_lines = NULL;
 }
 
+/*
+Program entry point.
+1.	Checks the argument count and the .cub extension
+2.	Loads and validates the scene
+3.	Initializes the window, the player and the event hooks
+4.	Starts the mlx event loop
+*/
 int	main(int argc, char **argv)
 {
 	t_game	game;

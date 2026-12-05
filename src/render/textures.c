@@ -1,5 +1,8 @@
 #include "cub3d.h"
 
+/*
+Returns the scene path of the texture with the given index.
+*/
 static char	*texture_path(t_scene *scene, int i)
 {
 	if (i == TEX_NO)
@@ -11,6 +14,12 @@ static char	*texture_path(t_scene *scene, int i)
 	return (scene->path_ea);
 }
 
+/*
+Loads one XPM texture.
+1.	Loads the image file and records its size
+2.	Fetches its data address and pixel format
+3.	Returns 0 on failure
+*/
 static int	load_one(t_game *game, t_texture *tex, char *path)
 {
 	tex->img = mlx_xpm_file_to_image(game->mlx, path,
@@ -22,6 +31,9 @@ static int	load_one(t_game *game, t_texture *tex, char *path)
 	return (tex->addr != NULL);
 }
 
+/*
+Destroys every loaded texture image.
+*/
 void	free_textures(t_game *game)
 {
 	int	i;
@@ -36,6 +48,10 @@ void	free_textures(t_game *game)
 	}
 }
 
+/*
+Loads the four wall textures.
+Returns 0 as soon as one of them fails to load.
+*/
 int	load_textures(t_game *game)
 {
 	int	i;

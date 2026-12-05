@@ -12,5 +12,7 @@ void	build_map(char **lines, int map_start, t_scene *scene);
 int		is_blank_line(char *line);
 int		skip_blank_lines(char **lines, int i);
 void	validate_map_chars(t_scene *scene);
+int		store_path(char **field, int *seen, char *content, t_scene *scene);
+int		store_color(t_color *field, int *seen, char *content, t_scene *scene);
 
 #endif

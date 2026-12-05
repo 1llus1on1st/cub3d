@@ -1,5 +1,11 @@
 #include "cub3d.h"
 
+/*
+Reads a whole file descriptor into one string.
+1.	Reads BUFFER_SIZE - 1 bytes at a time
+2.	Appends each chunk to the result
+3.	Returns NULL on a read or allocation error
+*/
 static char	*reader(int file)
 {
 	char	*res;
@@ -21,6 +27,12 @@ static char	*reader(int file)
 	return (res);
 }
 
+/*
+Joins two strings and frees the first one.
+1.	Treats a NULL s1 as an empty string
+2.	Returns NULL when s2 is NULL or allocation fails
+3.	Frees s1 after copying both strings into the new one
+*/
 char	*ft_strjoin_free(char *s1, char *s2)
 {
 	char	*joined;
@@ -50,6 +62,12 @@ char	*ft_strjoin_free(char *s1, char *s2)
 	return (res);
 }
 
+/*
+Opens a map file and returns its whole content.
+1.	Opens the file read-only
+2.	Reads it with reader
+3.	Exits with an error when opening or reading fails
+*/
 char	*load_and_read(char *path)
 {
 	int		fd;

@@ -1,5 +1,11 @@
 #include "cub3d.h"
 
+/*
+Writes one pixel into the frame image.
+1.	Ignores coordinates outside the window
+2.	Computes the byte address from the line length and pixel size
+3.	Stores the color at that address
+*/
 void	put_pixel(t_game *game, int x, int y, int color)
 {
 	char	*dst;

@@ -1,5 +1,9 @@
 #include "cub3d.h"
 
+/*
+Draws the whole scene into the frame image.
+Casts one ray and draws one column for every screen x position.
+*/
 static void	draw_scene(t_game *game)
 {
 	t_ray	ray;
@@ -14,6 +18,11 @@ static void	draw_scene(t_game *game)
 	}
 }
 
+/*
+Renders one frame.
+1.	Draws the scene into the image
+2.	Displays the image in the window
+*/
 int	render_frame(t_game *game)
 {
 	draw_scene(game);

@@ -1,5 +1,10 @@
 #include "cub3d.h"
 
+/*
+Sets the view direction and the camera plane.
+1.	Stores the direction vector
+2.	Builds the plane perpendicular to it, scaled by FOV_PLANE
+*/
 static void	set_vectors(t_player *p, double dx, double dy)
 {
 	p->dir_x = dx;
@@ -8,6 +13,11 @@ static void	set_vectors(t_player *p, double dx, double dy)
 	p->plane_y = dx * FOV_PLANE;
 }
 
+/*
+Places the player at the start position found in the map.
+1.	Centers the player in the start cell
+2.	Sets the facing direction from the N, S, E or W character
+*/
 void	init_player(t_game *game)
 {
 	t_player	*p;

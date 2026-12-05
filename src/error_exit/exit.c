@@ -1,5 +1,11 @@
 #include "cub3d.h"
 
+/*
+Frees the parsed map.
+1.	Returns early when no grid was allocated
+2.	Frees every row string, then the grid array
+3.	Frees the array holding each row length
+*/
 static void	free_map(t_map *map)
 {
 	int	i;
@@ -13,6 +19,14 @@ static void	free_map(t_map *map)
 	free(map->row_len);
 }
 
+/*
+Frees the raw lines read from the map file.
+1.	Returns early when raw_lines is NULL
+2.	Frees only the lines before map_start, because later lines are
+	owned by the map grid
+3.	Frees all lines up to the NULL terminator when map_start is not set
+4.	Frees the array itself
+*/
 static void	free_raw_lines(t_scene *scene)
 {
 	int	i;
@@ -33,6 +47,12 @@ static void	free_raw_lines(t_scene *scene)
 	free(scene->raw_lines);
 }
 
+/*
+Releases every allocation owned by a scene.
+1.	Frees leftover raw lines
+2.	Frees the four texture paths
+3.	Frees the map grid and row lengths
+*/
 void	free_scene(t_scene *scene)
 {
 	free_raw_lines(scene);
@@ -43,6 +63,12 @@ void	free_scene(t_scene *scene)
 	free_map(&scene->map);
 }
 
+/*
+Reports a fatal error and terminates the program.
+1.	Frees the scene when one is given
+2.	Prints "Error" followed by the message on stderr
+3.	Exits with status 1
+*/
 void	error_exit(char *msg, t_scene *scene)
 {
 	if (scene)

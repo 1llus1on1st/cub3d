@@ -21,6 +21,7 @@ SRC				=	\
 					parsing/parse_headers.c \
 					parsing/reader.c \
 					parsing/split_lines.c \
+					parsing/store_header.c \
 					render/render.c \
 					render/ray_init.c \
 					render/raycast.c \

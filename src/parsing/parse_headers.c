@@ -1,5 +1,11 @@
 #include "cub3d.h"
 
+/*
+Checks whether a line starts with a given identifier.
+1.	Requires the identifier followed by at least one space
+2.	Skips those spaces
+3.	Returns a pointer to the content, or NULL when the line does not match
+*/
 static char	*match_header(char *line, char *id)
 {
 	int	len;
@@ -14,55 +20,12 @@ static char	*match_header(char *line, char *id)
 	return (&line[len]);
 }
 
-static char	*trim_path(char *content)
-{
-	int	len;
-
-	len = ft_strlen(content);
-	while (len > 0 && (content[len - 1] == ' ' || content[len - 1] == '\t'
-			|| content[len - 1] == '\r'))
-		len--;
-	return (ft_substr(content, 0, len));
-}
-
-static int	is_readable_file(char *path)
-{
-	int		fd;
-	char	c;
-	int		ret;
-
-	fd = open(path, O_RDONLY);
-	if (fd < 0)
-		return (0);
-	ret = read(fd, &c, 1);
-	close(fd);
-	return (ret >= 0);
-}
-
-static int	store_path(char **field, int *seen, char *content, t_scene *scene)
-{
-	if (*seen)
-		error_exit("duplicate texture identifier", scene);
-	*field = trim_path(content);
-	if (!*field)
-		error_exit("allocation failed", scene);
-	*seen = 1;
-	if (!is_readable_file(*field))
-		error_exit("texture file missing or unreadable", scene);
-	return (1);
-}
-
-static int	store_color(t_color *field, int *seen, char *content,
-		t_scene *scene)
-{
-	if (*seen)
-		error_exit("duplicate color identifier", scene);
-	if (!parse_color(content, field))
-		error_exit("invalid color format", scene);
-	*seen = 1;
-	return (1);
-}
-
+/*
+Handles one header line (NO, SO, WE, EA, F or C).
+1.	Matches the line against each identifier
+2.	Stores the texture path or color in the scene
+3.	Returns 0 when the line is not a header, which marks the map start
+*/
 static int	dispatch_header(char *line, t_scene *scene, t_seen *seen)
 {
 	char	*content;
@@ -88,6 +51,13 @@ static int	dispatch_header(char *line, t_scene *scene, t_seen *seen)
 	return (0);
 }
 
+/*
+Parses all header lines before the map.
+1.	Skips blank lines between headers
+2.	Processes lines until one is not a header
+3.	Exits with an error when any of the six elements is missing
+4.	Returns the index of the first map line
+*/
 int	parse_headers(char **lines, t_scene *scene)
 {
 	t_seen	seen;

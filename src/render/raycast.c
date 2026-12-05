@@ -1,5 +1,9 @@
 #include "cub3d.h"
 
+/*
+Checks whether a map cell blocks movement and rays.
+Cells outside the map, walls and spaces count as walls.
+*/
 int	is_wall(t_scene *scene, int x, int y)
 {
 	if (y < 0 || y >= scene->map.height)
@@ -9,6 +13,12 @@ int	is_wall(t_scene *scene, int x, int y)
 	return (scene->map.grid[y][x] == '1' || scene->map.grid[y][x] == ' ');
 }
 
+/*
+Advances a ray cell by cell until it hits a wall (DDA algorithm).
+1.	Moves along x or y, whichever grid line is closer
+2.	Records which side was crossed
+3.	Stops when the new cell is a wall
+*/
 static void	run_dda(t_scene *scene, t_ray *ray)
 {
 	while (1)
@@ -30,6 +40,12 @@ static void	run_dda(t_scene *scene, t_ray *ray)
 	}
 }
 
+/*
+Computes the vertical extent of the wall slice on screen.
+1.	Clamps the distance to MIN_DIST to avoid huge heights
+2.	Derives the line height and centers it in the window
+3.	Clamps the start and end to the screen
+*/
 static void	set_draw_range(t_ray *ray)
 {
 	double	dist;
@@ -46,6 +62,9 @@ static void	set_draw_range(t_ray *ray)
 		ray->draw_end = WIN_H - 1;
 }
 
+/*
+Chooses the wall texture from the side that was hit and the ray direction.
+*/
 static int	pick_texture(t_ray *ray)
 {
 	if (ray->side == 0)
@@ -59,6 +78,13 @@ static int	pick_texture(t_ray *ray)
 	return (TEX_SO);
 }
 
+/*
+Casts the ray for one screen column.
+1.	Initializes the ray and runs the DDA until a wall is hit
+2.	Picks the texture
+3.	Computes the perpendicular distance, which avoids fisheye distortion
+4.	Computes the draw range
+*/
 void	cast_ray(t_game *game, int x, t_ray *ray)
 {
 	init_ray(game, x, ray);

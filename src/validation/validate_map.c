@@ -1,11 +1,18 @@
 #include "cub3d.h"
 
+/*
+Checks whether a character is allowed in the map.
+*/
 static int	is_map_char(char c)
 {
 	return (c == '0' || c == '1' || c == ' '
 		|| c == 'N' || c == 'S' || c == 'E' || c == 'W');
 }
 
+/*
+Checks every map character.
+Exits with an error when an invalid character is found.
+*/
 void	validate_map_chars(t_scene *scene)
 {
 	int	y;
@@ -25,11 +32,19 @@ void	validate_map_chars(t_scene *scene)
 	}
 }
 
+/*
+Checks whether a character is a player start (N, S, E or W).
+*/
 static int	is_player_char(char c)
 {
 	return (c == 'N' || c == 'S' || c == 'E' || c == 'W');
 }
 
+/*
+Looks for player starts in one row.
+1.	Records the position and direction of each player found
+2.	Returns the updated player count
+*/
 static int	scan_row(t_scene *scene, int y, int count)
 {
 	int	x;
@@ -49,6 +64,10 @@ static int	scan_row(t_scene *scene, int y, int count)
 	return (count);
 }
 
+/*
+Checks that the map has exactly one player start.
+Exits with an error when there are none or several.
+*/
 void	validate_player(t_scene *scene)
 {
 	int	y;

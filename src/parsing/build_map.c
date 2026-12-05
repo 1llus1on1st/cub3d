@@ -1,5 +1,10 @@
 #include "cub3d.h"
 
+/*
+Finds the index of the last non-blank map line.
+1.	Scans from map_start to the end of the lines
+2.	Exits with an error when the map is empty
+*/
 static int	last_map_line(char **lines, int map_start, t_scene *scene)
 {
 	int	last;
@@ -18,6 +23,13 @@ static int	last_map_line(char **lines, int map_start, t_scene *scene)
 	return (last);
 }
 
+/*
+Prepares the map lines for the grid.
+1.	Finds the last map line
+2.	Exits with an error when a blank line appears inside the map
+3.	Frees any trailing lines after the map and ends the array there
+4.	Returns the number of map rows
+*/
 static int	trim_map(char **lines, int map_start, t_scene *scene)
 {
 	int	last;
@@ -38,6 +50,14 @@ static int	trim_map(char **lines, int map_start, t_scene *scene)
 	return (last - map_start + 1);
 }
 
+/*
+Builds the map structure from the raw lines.
+1.	Trims the lines and counts the rows
+2.	Allocates the grid and the row length array
+3.	Points each grid row at its line and records its length
+4.	Tracks the widest row and stores the height
+5.	Records map_start so cleanup knows which lines the grid owns
+*/
 void	build_map(char **lines, int map_start, t_scene *scene)
 {
 	int	count;
